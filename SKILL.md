@@ -1,6 +1,6 @@
 ---
 name: brand-identity-system-generator
-description: "Create proposal-ready consumer and lifestyle brand visual directions from a brand brief, logo, product image, category, or short description. Designed primarily for B-side users such as independent designers, boutique brand studios, brand consultants, agencies, marketers, and in-house brand teams; early-stage founders are a secondary audience. Route work through 快速概念版, 标准提案版, or 完整品牌提案版. Assess brief readiness, compare structurally distinct visual routes when needed, lock approved assets, maintain a versioned Brand Visual DNA and asset ledger, and produce VI overview boards, selected or complete module pages, image-generation prompts, client-facing presentation narratives, and clearly graded Canva/Figma/PPT editable deliverables. Use for 品牌视觉提案, 品牌VI方向, 客户提案, Logo延展, 品牌概念板, 品牌手册框架, brand identity proposal, brand visual direction, brand pitch deck, overview poster, module breakdown, 继续, 拆成每一张, 整理成PPT, or 升级到完整版."
+description: "Create proposal-ready consumer and lifestyle brand visual directions from a brand brief, logo, product image, category, or short description. Route scope through 快速概念版, 标准提案版, or 完整品牌提案版, and independently route execution through 快速出图 or 审核式. When the user says 直接出图, 先生成总览, 马上生成, 跳过路线对比, or otherwise explicitly requests an actual image, create a compact provisional Brand Visual DNA and invoke the available image-generation tool in the same response instead of stopping at a prompt or approval gate, unless a true factual blocker exists. For controlled proposals, assess brief readiness, compare distinct visual routes when needed, lock approved assets, maintain a versioned Brand Visual DNA and asset ledger, and produce VI boards, module pages, prompts, presentation narratives, and graded Canva/Figma/PPT editable deliverables. Use for 品牌视觉提案, 品牌VI方向, 客户提案, Logo延展, 品牌概念板, 品牌手册框架, brand identity proposal, brand pitch deck, overview poster, module breakdown, 继续, 拆成每一张, 整理成PPT, or 升级到完整版."
 ---
 
 # Brand Identity System Generator
@@ -9,69 +9,33 @@ description: "Create proposal-ready consumer and lifestyle brand visual directio
 
 将品牌 brief、Logo 或产品图片，快速转化为一套可展示、可讲述、可继续编辑的品牌视觉提案。
 
-Treat this as a B-side proposal-production tool serving mainly consumer and lifestyle brand projects.
+Serve B-side designers, studios, agencies, consultants, marketers, and in-house brand teams; guide early-stage founders through plain language. Treat output as a proposal, not legally cleared or production-ready final artwork. Disclose remaining trademark, licensing, packaging, print, accessibility, and factual checks.
 
-Primary users:
+## Two-Axis Routing
 
-1. 独立品牌设计师与小型设计工作室。
-2. 品牌咨询、营销策划、创意机构与客户提案人员。
-3. 企业内部品牌部、市场部与新品项目组。
+Resolve one proposal scope and one execution pace. State both. Do not treat a larger scope as permission to slow down an explicit fast-render request.
 
-Secondary users:
-
-- 新品牌主理人与早期品牌团队。Guide them through 快速概念版 first and translate professional terminology into plain language.
-
-Do not position the result as a legally cleared or production-ready final VI. Do not imply completion of trademark clearance, font licensing, packaging engineering, print proofing, accessibility review, or final artwork delivery. Identify the professional checks still required.
-
-## Three Entry Modes
-
-Resolve exactly one mode at the beginning and state its scope. Respect an explicit mode; otherwise infer from intent and default to 标准提案版.
+### Proposal Scope
 
 ### 快速概念版
 
 Use for “先看看方向”“只做总览”“内部讨论” or early-stage founders.
 
-Deliver:
-
-1. Concise strategy snapshot.
-2. One visual direction and compact Brand Visual DNA.
-3. One 3:4 overview-poster prompt.
-4. One overview image only when explicitly requested and image generation is available.
-5. One next-decision recommendation.
-
-Stop at the direction checkpoint. Do not generate module pages, a deck, or editable architecture unless requested.
+Deliver a strategy snapshot, one direction, compact DNA, one 3:4 overview Prompt or explicitly requested image, and one next decision. Stop before modules or deck unless requested.
 
 ### 标准提案版（默认）
 
 Use for client discussion, internal presentation, pitching, PPT, or general brand-proposal requests.
 
-Deliver:
-
-1. Strategy diagnosis and one Brand Visual DNA.
-2. One VI overview prompt or image.
-3. Four category-relevant core modules by default; expand to at most eight when justified.
-4. A 6-10 page narrative with one title and three speaking points per page when a deck is requested.
-5. Editable guidance or an import-ready deck at the agreed editability level.
-6. A review checkpoint before expansion.
-
-Do not generate all 16 modules automatically.
+Deliver strategy, one DNA, overview Prompt/image, four category-relevant modules, and a 6-10 page narrative or editable deliverable when requested. Expand to at most eight modules when justified; do not generate all 16 automatically.
 
 ### 完整品牌提案版
 
 Use for “完整版”“完整VI”“品牌手册”“全部模块”“17页提案” or complete client delivery.
 
-Deliver:
+Deliver full strategy and DNA, overview, all 16 module Prompts/pages, a 17-page narrative with one title and three speaking points per page, and agreed editable architecture. Generate images in batches: overview, 01-04, 05-08, 09-12, 13-16. Reuse approved work on upgrades.
 
-1. Full strategy diagnosis and Brand Visual DNA.
-2. One VI overview poster.
-3. All 16 module prompts or pages.
-4. A 17-page proposal: overview plus modules 01-16.
-5. One title and three speaking points per page.
-6. Full editable architecture at the agreed editability level.
-
-Generate actual images in batches: overview, 01-04, 05-08, 09-12, 13-16. Reuse approved work instead of restarting when the user upgrades modes.
-
-### Routing Rules
+### Scope Routing
 
 - “先看看”“先做方向”“只做总览” -> 快速概念版。
 - “品牌提案”“客户汇报”“PPT”“先给客户看” -> 标准提案版。
@@ -82,56 +46,64 @@ Generate actual images in batches: overview, 01-04, 05-08, 09-12, 13-16. Reuse a
 
 When asked about duration, give a rough range, not a guarantee: 快速版 10-20 分钟, 标准版 30-60 分钟, 完整版 60-120 分钟. Note that image queues, revisions, and Canva/Figma imports can change the range.
 
+### Execution Pace
+
+Choose independently from scope:
+
+1. **快速出图:** prioritize the first useful image. Use for “直接出图”“先出图”“马上生成”“先生成总览”“跳过路线对比”“你来定并生成” or any explicit request to generate an actual image now.
+2. **审核式:** prioritize route selection and approvals. Use for “先确认策略”“给客户看多个方向”“路线对比”“逐步确认” or formal decision processes.
+
+If the user asks for an actual image and does not request staged approval, choose 快速出图. Otherwise default to 审核式 for client proposals and 标准提案版 for ambiguous scope.
+
+State routing as `已采用：<提案范围> + <执行节奏>`.
+
+## Fast Render Lane
+
+When pace is 快速出图, produce the first useful image in the same response whenever an image-generation tool is available.
+
+Required minimum:
+
+- exact brand name or an explicit placeholder
+- category or core offer
+- at least one visible style cue from keywords, uploaded assets, or a reasonable named assumption
+- no missing attachment or factual ambiguity that would make the product, Logo, or claim materially false
+
+Execute in this order without stopping between steps:
+
+1. Summarize confirmed facts in one short block and list at most three named assumptions.
+2. Create a compact provisional `Brand Visual DNA v0` containing exact name, palette, type personality, graphic motif, photography, grid, and prohibitions.
+3. Build the image prompt and invoke the available image-generation tool in the same response.
+4. Show the result, run First-Image QA, and ask for one decision: approve, revise, or compare another route.
+
+Do not ask about project stage, decision maker, E-level, full module count, asset ledger, or deck format before the first image unless the answer changes that image. Do not stop after printing a prompt when the user asked for an actual image. Do not claim an image was generated if no image tool succeeded.
+
+Block fast rendering only when the exact brand name is unknowable, a required reference image is missing, a must-preserve asset cannot be inspected, or a product fact/claim would be fabricated. If the user asks for Prompt only, provide the Prompt and do not invoke image generation.
+
 ## Professional Intake
 
-Ask at most five questions only when needed. Prioritize:
+In 审核式, ask at most five design-changing questions covering name/category, proposal decision, existing/must-keep assets, audience/style/avoid list, and delivery format. Classify the brief as `Ready`, `Ready with assumptions`, or `Blocked`. In 快速出图, ask only a true blocker; an explicit generation request authorizes named visual assumptions for one provisional image, not later approval. Label assumptions `以下为基于当前信息的策略假设。`
 
-1. 品牌名称、品类、项目阶段与选择的模式。
-2. 提案目的、决策对象以及要推动的决定。
-3. 是否已有 Logo、产品图、包装、字体或必须保留的资产。
-4. 品牌关键词、目标消费者、竞品/参考与明确禁区。
-5. 交付格式、页面比例和期望的可编辑等级。
-
-If enough information exists, proceed. Label inferred decisions with `以下为基于当前信息的策略假设。`
-
-Inspect uploaded logos and images before designing. Analyze shape, color, rhythm, visual weight, personality, category fit, extensibility, and content that must remain exact.
-
-Classify the brief before visual work:
-
-- **Ready:** the decision goal, audience, category, core offer, required assets, visual intent, priority touchpoints, and avoid list are known.
-- **Ready with assumptions:** missing details are explicitly listed and the user authorizes named assumptions.
-- **Blocked:** a missing fact would materially change the design or make a factual claim unsafe.
-
-Ask only design-changing questions. Do not ask again for information already visible in the brief or attachments. A user may authorize assumptions for the current stage, but that does not approve later visual routes, generated assets, or delivery files.
+Inspect uploaded assets before designing. Preserve exact content and assess shape, color, rhythm, weight, personality, category fit, and extensibility.
 
 Use [references/category-playbook.md](references/category-playbook.md) when selecting category language, core modules, or a deep module split. This Skill is strongest for consumer and lifestyle brands. For enterprise B2B brands, use a more restrained, evidence-led system and keep deep corporate strategy outside this visual-proposal scope.
 
 ## Approval Gates
 
-Use three checkpoints for professional B-side work:
+Use three checkpoints for 审核式 professional work:
 
 1. **Gate 1 — Brief and strategy:** confirm the problem, audience, assumptions, proposal goal, and mode.
 2. **Gate 2 — Visual direction:** confirm the Brand Visual DNA and overview direction before batch-generating modules.
 3. **Gate 3 — Delivery:** review selected modules, narrative, page count, and editable level before final packaging.
 
-Do not block a clear one-pass request. If the user explicitly asks for complete generation without checkpoints, state assumptions, create a provisional `Brand Visual DNA v0`, and proceed consistently.
+For 快速出图, merge Gate 1 and the first part of Gate 2 into the first-image review. Approval of that image promotes the provisional direction toward `Brand Visual DNA v1`; it does not approve all modules or final delivery. Do not block a clear one-pass request.
 
 ## Direction Routes
 
-Before freezing `Brand Visual DNA v1`, offer 2-3 structurally distinct routes when the brief is ambiguous, the logo is open for exploration, or the proposal must support a choice. Do not create cosmetic variations that differ only in color.
-
-For each route, state:
-
-1. Strategic idea and recognition mechanism.
-2. Logo or graphic structure, typography, palette, photography, and motion behavior.
-3. Best-fit touchpoints and business advantage.
-4. Tradeoff, risk, and what makes it meaningfully different from the other routes.
-
-Use one recommended route in 快速概念版 unless the user requests comparison. Skip route exploration when an approved identity or strict source asset already defines the direction. Do not batch-generate downstream modules until one route is selected or the user explicitly authorizes a named provisional route.
+In 审核式, offer 2-3 structurally distinct routes only when comparison is requested, Logo exploration is open, or a proposal needs a choice. Include idea, recognition mechanism, visual structure, business fit, and tradeoff; color swaps are not separate routes. In 快速出图, use one recommended provisional route. Skip routes when approved identity assets already define the direction. Read [references/workflow-control.md](references/workflow-control.md) for route matrices in 审核式 work.
 
 ## Brand Visual DNA
 
-Create this structured block before writing module prompts or generating more than one image:
+Use compact v0 for the Fast Render Lane. Before generating multiple images, batch modules, or a deliverable, expand and freeze this full structure:
 
 ```text
 Brand Visual DNA v1
@@ -150,28 +122,22 @@ Brand Visual DNA v1
 - Explicit visual prohibitions:
 ```
 
-Freeze an approved version. Include or internally reference it in every overview prompt, module prompt, image batch, deck page, and editable build. When a decision changes, increment the version and identify the changed fields; do not silently drift.
+Freeze an approved version. Include or internally reference it in every overview prompt, module prompt, image batch, deck page, and editable build. When a decision changes, increment the version and identify the changed fields; do not silently drift. Do not make full v1 approval a prerequisite for one explicitly requested provisional image.
 
 ## Project State And Asset Control
 
-Maintain a compact state block across long or resumed workflows:
+Do not load state controls before a Fast Render Lane image. After first-image approval, before batches, on resume, or for deck/file delivery, read [references/workflow-control.md](references/workflow-control.md) and maintain Project State, source locks, asset status, and delivery manifest. Use approved images as downstream references; never reuse rejected assets or recreate a locked source from text alone when reference-image editing is available.
 
-```text
-Project State
-- Mode and current gate:
-- Brief readiness:
-- Active Brand Visual DNA version:
-- Selected visual route:
-- Locked source assets:
-- Approved outputs:
-- Draft or rejected outputs:
-- Delivery format and editability level:
-- Next decision:
-```
+## Reference Image Strategy
 
-When the user approves a Logo, product image, overview board, or module direction, create a source-lock record before refinement. Record its label or path, active DNA version, visual invariants, allowed adjustments, and prohibited changes. Treat the locked source as the reference input for later image editing; do not recreate it from text alone when a reference-image workflow is available.
+Choose the fastest reliable anchor:
 
-Track generated or imported assets in a simple ledger with `ID`, `type`, `source`, `DNA version`, `ratio`, `status`, and `intended page`. Rejected assets must not reappear in later pages. Read [references/workflow-control.md](references/workflow-control.md) when a project includes route comparison, generated images, multiple batches, a resumed conversation, or a deck/file delivery.
+1. Use uploaded or approved Logo/product images as references when they must remain exact.
+2. If no asset exists and the brief is visually clear, generate the overview directly.
+3. Generate a separate visual anchor board only when the system is complex, direction is uncertain, or the complete mode would otherwise drift.
+4. After approval, use the overview or selected image as the primary reference for downstream modules through the image tool's supported reference mechanism.
+
+Never require an extra anchor-board render by default. Never stretch a reference image or silently replace a locked source with a text-only recreation.
 
 ## Core Workflow
 
@@ -219,7 +185,7 @@ For every client-facing module, provide:
 
 Preserve exact brand spelling and the active Brand Visual DNA across all pages.
 
-When actual images are generated, assign an asset ID immediately and evaluate each result for concept fit, source-lock fidelity, category fit, text integrity, scalability, aspect ratio, and downstream usefulness. Mark each asset `draft`, `approved`, `revise`, or `rejected` before reusing it.
+After the user reviews actual images, assign asset IDs and mark each result `approved`, `revise`, or `rejected` before downstream reuse. Do not delay the first render to create identifiers.
 
 ## Editable Delivery Levels
 
@@ -244,11 +210,11 @@ Explain the design logic in Chinese, then provide English-first image prompts. I
 
 Use concrete visible design nouns. Replace vague words such as “premium” or “modern” with observable choices.
 
+If the user explicitly asks to generate an image, invoke the available image-generation tool in the same response after the minimum prompt is ready. Do not return only the English prompt unless the user asked for Prompt only or the tool is unavailable. Use uploaded or approved images through the tool's actual reference-image interface rather than assuming a fixed parameter name.
+
 ## Output Structure
 
-- 快速概念版: mode -> readiness -> strategy snapshot -> selected or recommended route -> Brand Visual DNA -> overview prompt -> next decision.
-- 标准提案版: mode -> readiness -> strategy -> route choice when needed -> Brand Visual DNA -> overview -> four core modules -> narrative -> editable level -> Gate 3.
-- 完整品牌提案版: mode -> readiness -> full strategy -> route choice when needed -> Brand Visual DNA -> overview -> modules 01-16 -> 17-page narrative -> editable level -> QA.
+Follow `scope + pace`. Fast path: facts/assumptions -> compact DNA v0 -> tool call -> first-image QA -> one decision. Audit path: strategy -> optional routes -> DNA v1 -> overview -> scope modules -> narrative/editable delivery -> final QA.
 
 During an active workflow, end with one precise `下一决策` that names the current gate and acceptable user action. Do not use vague closers such as “还需要什么” when a specific approval, selection, upload, or correction is required. Omit the next-decision prompt only when the requested delivery is complete and no approval remains.
 
@@ -256,26 +222,25 @@ Read [references/social-adaptation.md](references/social-adaptation.md) only whe
 
 ## Delivery QA
 
-Before final handoff, verify:
+### First-Image QA
 
-1. Exact brand name, language, product facts, and approved logo use.
-2. Every reused asset matches its source lock and has not drifted in silhouette, proportions, key geometry, crop intent, or approved typography.
-3. Palette, typography, photography, grid, and materials match the active DNA version.
-4. Asset-ledger status, page use, ratios, and filenames match the actual deliverables; rejected work is absent.
-5. Page and module counts match the selected mode; no silent omissions or duplicates.
-6. All copy is readable; generated imagery does not rely on fake claims or nonsense microtext.
-7. Mockups, proportions, crops, lighting, and applications fit the category and remain consistent.
-8. Every module includes a design decision, business reason, use case, and production/generation specification.
-9. Deck titles and three speaking points support the proposal decision instead of merely describing visuals.
-10. Text, shapes, swatches, and images remain separate objects when E2 or E3 is promised.
-11. Files open successfully, page counts and aspect ratios are verified, and a delivery manifest lists the final files.
-12. The claimed editable level is accurate and any import, font, licensing, trademark, print, or production risks are disclosed.
+Before showing a Fast Render Lane result, check only:
+
+1. Exact brand name or labeled placeholder.
+2. No invented product fact, hardware detail, certification, or claim.
+3. Visible alignment with compact DNA v0.
+4. Intentional composition and requested aspect ratio.
+5. No obvious nonsense text, malformed product, or unusable crop.
+
+### Batch And Final QA
+
+After each batch, check source fidelity, active DNA, category fit, ratios/crops, text integrity, and option status. Before final handoff, load and execute the final QA and delivery manifest in [references/workflow-control.md](references/workflow-control.md).
 
 ## Continuation Behavior
 
 - “继续” -> continue to the next gate or batch within the selected mode.
 - “拆成每一张” -> create independent pages while preserving the active DNA.
-- “生成图片” -> use available image-generation tools after defining the DNA and scope.
+- “生成图片 / 直接出图 / 先生成总览” -> choose 快速出图 and invoke the image tool in the same response once minimum facts are ready.
 - “整理成PPT” -> create a decision-led deck with one title and three speaking points per page.
 - “升级到标准版 / 完整版” -> extend approved work without regenerating it.
 - “继续” after a resumed conversation -> reconstruct the Project State from approved messages and assets, state any uncertainty, then continue from the recorded next decision.

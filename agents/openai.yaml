@@ -1,4 +1,4 @@
 interface:
   display_name: "品牌视觉提案生成器"
-  short_description: "面向设计与品牌团队，生成可控、可讲述、可继续编辑的品牌视觉提案"
-  default_prompt: "Use $brand-identity-system-generator 以标准提案版评估我的 brief，就需要的视觉路线做对比，锁定确认资产，并生成一套可展示、可讲述、可继续编辑的品牌视觉提案。"
+  short_description: "面向设计与品牌团队，支持快速出图与审核式流程的品牌视觉提案生成器"
+  default_prompt: "Use $brand-identity-system-generator 以标准提案版 + 快速出图，根据我的 brief 建立精简 Brand Visual DNA v0，并在同一轮直接生成 VI 总览图，不要停在 Prompt。"

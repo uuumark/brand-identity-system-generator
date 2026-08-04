@@ -1,6 +1,6 @@
 # Workflow And Asset Control
 
-Read this reference when a project compares visual routes, generates images, spans multiple batches, resumes after an interruption, or produces a deck or editable file.
+Read this reference after the first image is approved when a project compares visual routes, spans multiple batches, resumes after an interruption, or produces a deck or editable file. Do not load it before a Fast Render Lane first image.
 
 ## Contents
 
@@ -11,10 +11,25 @@ Read this reference when a project compares visual routes, generates images, spa
 5. Asset ledger
 6. Batch review
 7. Delivery manifest
+8. Final QA
+
+## Fast-Render Boundary
+
+Keep the first-render path outside this detailed workflow:
+
+```text
+confirmed facts + at most three assumptions
+-> compact DNA v0
+-> image tool call in the same response
+-> first-image QA
+-> approve / revise / compare
+```
+
+Do not require a Project State, Source Lock, asset ID, ledger update, route matrix, E-level, or delivery manifest before that image. If the image is approved, promote the direction to full DNA v1 and then initialize the controls below.
 
 ## Brief Readiness
 
-Classify each input as confirmed, inferred, or missing. A brief is ready when the following design-changing facts are known or explicitly assumed:
+For 审核式 work, classify each input as confirmed, inferred, or missing. A controlled brief is ready when the following design-changing facts are known or explicitly assumed:
 
 - exact brand name and language
 - category, core offer, and project stage
@@ -25,7 +40,7 @@ Classify each input as confirmed, inferred, or missing. A brief is ready when th
 - priority applications and avoid list
 - output format, ratio, and editability level
 
-Ask only about missing facts that can change the visual outcome. If the user authorizes assumptions, list them by name and mark the active DNA as provisional until approved.
+Ask only about missing facts that can change the visual outcome. For 快速出图, treat an explicit request to generate as permission to use named visual assumptions for one provisional image, unless a fact or required asset would be fabricated. Mark the active DNA as provisional until approved.
 
 ## Direction Comparison
 
@@ -43,7 +58,7 @@ Do not label color swaps as separate routes. Recommend one route, but keep recom
 
 ## Project State
 
-Keep the state short enough to restate after a long generation run:
+Initialize the state after first-image approval, before a multi-image batch, or when resuming work. Keep it short enough to restate after a long generation run:
 
 ```text
 Project State
@@ -64,7 +79,7 @@ Update only changed fields. Never rewrite approved facts silently. When resuming
 
 ## Source Locks
 
-Create a source lock when a visual asset becomes authoritative:
+Create a source lock only when a visual asset becomes authoritative through user approval:
 
 ```text
 Source Lock SL-01
@@ -84,7 +99,7 @@ Use the locked image as a reference input for edits whenever the tool supports i
 
 ## Asset Ledger
 
-Assign stable IDs such as `LOGO-01`, `OV-01`, `MOD-03-A`, `PHOTO-02`, or `DECK-01`.
+Assign stable IDs such as `LOGO-01`, `OV-01`, `MOD-03-A`, `PHOTO-02`, or `DECK-01` after review or as part of a batch record. Do not assign IDs before a Fast Render Lane tool call.
 
 | ID | Type | Source | DNA | Ratio | Status | Intended page | Notes |
 |---|---|---|---|---|---|---|---|
@@ -130,3 +145,20 @@ Delivery Manifest
 ```
 
 Verify the actual file or design before claiming success. A flat image, reconstruction plan, or unverified import is not an E3 deliverable.
+
+## Final QA
+
+Before handoff, verify:
+
+1. Exact brand name, language, product facts, and approved Logo use.
+2. Reused assets match source locks without silhouette, proportion, geometry, crop, or typography drift.
+3. Palette, typography, photography, grid, materials, and motion match the active DNA.
+4. Ledger status, ratios, filenames, and page use match actual deliverables; rejected work is absent.
+5. Page and module counts match scope with no omissions or duplicates.
+6. Copy is readable and imagery contains no fabricated claim or nonsense critical text.
+7. Mockups, proportions, crops, lighting, and applications remain category-appropriate.
+8. Each module includes design decision, business reason, use case, and production/generation specification.
+9. Deck titles and three speaking points support the proposal decision.
+10. Text, shapes, swatches, and images remain separate when E2 or E3 is promised.
+11. Files open successfully; page counts, ratios, links, and import behavior are verified.
+12. Editability claims and remaining font, licensing, trademark, print, or production risks are disclosed.
