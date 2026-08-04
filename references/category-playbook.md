@@ -15,6 +15,7 @@ Read this file when selecting category language, standard-mode modules, or an ap
 ## Product And Enterprise Categories
 
 - **Technology / Digital Product:** Use interface logic, modular grids, digital behavior, motion, and systematic iconography. Prioritize Digital, Typography, Iconography, and Motion.
+- **AI Wearables / Smart Glasses:** Make the physical product the source of truth. Use lens reflections, field-of-view framing, subtle spatial grids, contextual interface overlays, and movement-led photography without inventing hardware or product claims. Prioritize Logo + Perception Field, Digital Experience + Iconography, Product Photography, and Motion + Launch Communication. Lock product geometry, camera and sensor placement, materials, controls, and approved UI behavior before generating applications.
 - **Finance / Professional Service / Enterprise B2B:** Use trust, evidence, structured information, restrained color, accessible typography, and sales-enablement applications. Prioritize Typography, Color, Editorial/Sales Deck, and Digital. Avoid lifestyle-heavy Behance mockups unless the audience requires them.
 
 Keep deep market strategy, naming, architecture, and corporate narrative outside this visual-proposal Skill unless the user supplies that strategy or explicitly requests a lightweight assumption.

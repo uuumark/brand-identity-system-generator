@@ -9,7 +9,11 @@
 ## 它能做什么
 
 - 从简短 brief、Logo、包装或产品图中提炼品牌视觉方向
+- 判断 brief 是否已就绪，并区分已确认、策略假设和关键缺失项
+- 在需要选择时提出 2-3 条结构真正不同的视觉路线
 - 建立可版本化的 `Brand Visual DNA`
+- 锁定已确认的 Logo、产品图和视觉方向，防止后续生成漂移
+- 用资产台账追踪每张图的版本、比例、状态和页面用途
 - 生成 3:4 VI 总览海报 Prompt
 - 按业务价值选择 4 个核心模块，或扩展为完整 16 模块
 - 为每个模块补齐设计决策、商业理由、使用场景和制作规格
@@ -49,7 +53,8 @@ brand-identity-system-generator/
 │   └── openai.yaml
 ├── references/
 │   ├── category-playbook.md
-│   └── social-adaptation.md
+│   ├── social-adaptation.md
+│   └── workflow-control.md
 └── docs/
     └── 使用指南.md
 ```
@@ -58,6 +63,7 @@ brand-identity-system-generator/
 - `agents/openai.yaml`：Skill 在 Codex 中的显示信息和默认提示
 - `references/category-playbook.md`：不同品类的视觉语言和模块优先级
 - `references/social-adaptation.md`：提案完成后的社交内容扩展规则
+- `references/workflow-control.md`：方向对比、项目状态、资产锁定、生成台账和交付清单
 - `docs/使用指南.md`：从首次使用到完整交付的详细中文指南
 
 ## 安装
@@ -130,6 +136,7 @@ $brand-identity-system-generator
 目标消费者：
 竞品或参考品牌：
 不希望出现的风格：
+是否需要方向对比：是 / 否
 重点应用场景：
 交付格式：Prompt / 图片 / PPT / Canva / Figma
 页面比例：3:4 / 16:9 / 其他
@@ -173,7 +180,18 @@ Skill 会判断品牌问题、目标消费者、项目阶段、决策对象、�
 策略方向确认，进入视觉方向阶段。
 ```
 
-### 3. 建立 Brand Visual DNA
+### 3. 对比并选择视觉路线（需要时）
+
+当品牌方向仍然开放，或提案需要支持选择时，Skill 会先给出 2-3 条结构不同的路线。每条路线都说明识别机制、设计结构、适用触点、商业优势和取舍，不会只用换色制造“多个方向”。
+
+路线确认示例：
+
+```text
+选择路线 B。保持它的模块化网格、冷白底和近景产品摄影，
+但将动效节奏调整得更轻。基于此建立 Brand Visual DNA v1。
+```
+
+### 4. 建立 Brand Visual DNA
 
 所有后续页面共用同一套视觉规则：
 
@@ -206,7 +224,7 @@ Brand Visual DNA v1
 将主色从暖黄色调整为植物绿，其他规则不变，更新为 Brand Visual DNA v2。
 ```
 
-### 4. Gate 2：生成并确认 VI 总览
+### 5. Gate 2：生成并确认 VI 总览
 
 ```text
 按照 Brand Visual DNA v1 生成 VI 总览海报 Prompt。
@@ -219,7 +237,7 @@ Brand Visual DNA v1
 现在生成 VI 总览图。
 ```
 
-### 5. 生成模块
+### 6. 生成模块
 
 标准提案版：
 
@@ -239,7 +257,7 @@ Brand Visual DNA v1
 
 分批可以降低品牌名、色彩、字体、摄影和版式在长流程中的视觉漂移。
 
-### 6. 整理成客户提案
+### 7. 整理成客户提案
 
 ```text
 把现有总览和模块整理成 16:9 品牌提案 PPT。
@@ -247,7 +265,7 @@ Brand Visual DNA v1
 标题要表达观点，不要只写模块名称。
 ```
 
-### 7. 选择可编辑等级
+### 8. 选择可编辑等级
 
 | 等级 | 含义 | 交付内容 |
 |---|---|---|
@@ -257,11 +275,17 @@ Brand Visual DNA v1
 
 平面图片、拆层说明或未经验证的导入结果不能称为 E3。
 
-### 8. Gate 3：交付检查
+### 9. Gate 3：交付检查
 
 ```text
 执行交付 QA：检查品牌名、Logo、色彩、字体、摄影风格、
-模块数量、页面顺序、文字可读性、文件可打开性和可编辑等级。
+模块数量、页面顺序、资产台账、文字可读性、文件可打开性和可编辑等级。
+```
+
+长流程中可以随时输入：
+
+```text
+显示当前 Project State、已锁定资产、已批准页面和下一决策。
 ```
 
 ## 完整版 17 页结构
@@ -374,6 +398,12 @@ git pull
 ```
 
 如果本地修改过文件，更新前先提交或备份自己的改动。
+
+## 方法参考
+
+本项目在流程设计上参考了 [ziguishian/brand-design-skill](https://github.com/ziguishian/brand-design-skill) 展示的对话审核、视觉路线选择和资产一致性控制思路，并结合本项目原有的三入口、Brand Visual DNA、17 页提案与 E1/E2/E3 交付体系进行了独立重写。
+
+参考仓库当前未附正式开源许可证，因此本项目没有复制其文本、代码、示例或视觉资产。
 
 ## 许可证
 

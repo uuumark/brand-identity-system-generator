@@ -1,6 +1,6 @@
 ---
 name: brand-identity-system-generator
-description: "Create proposal-ready consumer and lifestyle brand visual directions from a brand brief, logo, product image, category, or short description. Designed primarily for B-side users such as independent designers, boutique brand studios, brand consultants, agencies, marketers, and in-house brand teams; early-stage founders are a secondary audience. Route work through 快速概念版, 标准提案版, or 完整品牌提案版. Produce strategy diagnosis, a versioned Brand Visual DNA, VI overview boards, selected or complete module pages, image-generation prompts, client-facing presentation narratives, and clearly graded Canva/Figma/PPT editable deliverables. Use for 品牌视觉提案, 品牌VI方向, 客户提案, Logo延展, 品牌概念板, 品牌手册框架, brand identity proposal, brand visual direction, brand pitch deck, overview poster, module breakdown, 继续, 拆成每一张, 整理成PPT, or 升级到完整版."
+description: "Create proposal-ready consumer and lifestyle brand visual directions from a brand brief, logo, product image, category, or short description. Designed primarily for B-side users such as independent designers, boutique brand studios, brand consultants, agencies, marketers, and in-house brand teams; early-stage founders are a secondary audience. Route work through 快速概念版, 标准提案版, or 完整品牌提案版. Assess brief readiness, compare structurally distinct visual routes when needed, lock approved assets, maintain a versioned Brand Visual DNA and asset ledger, and produce VI overview boards, selected or complete module pages, image-generation prompts, client-facing presentation narratives, and clearly graded Canva/Figma/PPT editable deliverables. Use for 品牌视觉提案, 品牌VI方向, 客户提案, Logo延展, 品牌概念板, 品牌手册框架, brand identity proposal, brand visual direction, brand pitch deck, overview poster, module breakdown, 继续, 拆成每一张, 整理成PPT, or 升级到完整版."
 ---
 
 # Brand Identity System Generator
@@ -96,6 +96,14 @@ If enough information exists, proceed. Label inferred decisions with `以下为�
 
 Inspect uploaded logos and images before designing. Analyze shape, color, rhythm, visual weight, personality, category fit, extensibility, and content that must remain exact.
 
+Classify the brief before visual work:
+
+- **Ready:** the decision goal, audience, category, core offer, required assets, visual intent, priority touchpoints, and avoid list are known.
+- **Ready with assumptions:** missing details are explicitly listed and the user authorizes named assumptions.
+- **Blocked:** a missing fact would materially change the design or make a factual claim unsafe.
+
+Ask only design-changing questions. Do not ask again for information already visible in the brief or attachments. A user may authorize assumptions for the current stage, but that does not approve later visual routes, generated assets, or delivery files.
+
 Use [references/category-playbook.md](references/category-playbook.md) when selecting category language, core modules, or a deep module split. This Skill is strongest for consumer and lifestyle brands. For enterprise B2B brands, use a more restrained, evidence-led system and keep deep corporate strategy outside this visual-proposal scope.
 
 ## Approval Gates
@@ -107,6 +115,19 @@ Use three checkpoints for professional B-side work:
 3. **Gate 3 — Delivery:** review selected modules, narrative, page count, and editable level before final packaging.
 
 Do not block a clear one-pass request. If the user explicitly asks for complete generation without checkpoints, state assumptions, create a provisional `Brand Visual DNA v0`, and proceed consistently.
+
+## Direction Routes
+
+Before freezing `Brand Visual DNA v1`, offer 2-3 structurally distinct routes when the brief is ambiguous, the logo is open for exploration, or the proposal must support a choice. Do not create cosmetic variations that differ only in color.
+
+For each route, state:
+
+1. Strategic idea and recognition mechanism.
+2. Logo or graphic structure, typography, palette, photography, and motion behavior.
+3. Best-fit touchpoints and business advantage.
+4. Tradeoff, risk, and what makes it meaningfully different from the other routes.
+
+Use one recommended route in 快速概念版 unless the user requests comparison. Skip route exploration when an approved identity or strict source asset already defines the direction. Do not batch-generate downstream modules until one route is selected or the user explicitly authorizes a named provisional route.
 
 ## Brand Visual DNA
 
@@ -131,6 +152,27 @@ Brand Visual DNA v1
 
 Freeze an approved version. Include or internally reference it in every overview prompt, module prompt, image batch, deck page, and editable build. When a decision changes, increment the version and identify the changed fields; do not silently drift.
 
+## Project State And Asset Control
+
+Maintain a compact state block across long or resumed workflows:
+
+```text
+Project State
+- Mode and current gate:
+- Brief readiness:
+- Active Brand Visual DNA version:
+- Selected visual route:
+- Locked source assets:
+- Approved outputs:
+- Draft or rejected outputs:
+- Delivery format and editability level:
+- Next decision:
+```
+
+When the user approves a Logo, product image, overview board, or module direction, create a source-lock record before refinement. Record its label or path, active DNA version, visual invariants, allowed adjustments, and prohibited changes. Treat the locked source as the reference input for later image editing; do not recreate it from text alone when a reference-image workflow is available.
+
+Track generated or imported assets in a simple ledger with `ID`, `type`, `source`, `DNA version`, `ratio`, `status`, and `intended page`. Rejected assets must not reappear in later pages. Read [references/workflow-control.md](references/workflow-control.md) when a project includes route comparison, generated images, multiple batches, a resumed conversation, or a deck/file delivery.
+
 ## Core Workflow
 
 ### 01 Strategy Diagnosis
@@ -139,7 +181,7 @@ Provide brand name, category, one-line positioning, five personality words, five
 
 ### 02 Visual Mother System
 
-Define the core concept, palette, typography, graphic system, logo use, photography, materials, priority applications, digital behavior, environment, and motion only to the depth required by the selected mode.
+Define or select the visual route, then specify the core concept, palette, typography, graphic system, logo use, photography, materials, priority applications, digital behavior, environment, and motion only to the depth required by the selected mode.
 
 ### 03 Overview Board
 
@@ -177,6 +219,8 @@ For every client-facing module, provide:
 
 Preserve exact brand spelling and the active Brand Visual DNA across all pages.
 
+When actual images are generated, assign an asset ID immediately and evaluate each result for concept fit, source-lock fidelity, category fit, text integrity, scalability, aspect ratio, and downstream usefulness. Mark each asset `draft`, `approved`, `revise`, or `rejected` before reusing it.
+
 ## Editable Delivery Levels
 
 Resolve the requested level before promising an editable result:
@@ -202,9 +246,11 @@ Use concrete visible design nouns. Replace vague words such as “premium” or 
 
 ## Output Structure
 
-- 快速概念版: mode -> strategy snapshot -> Brand Visual DNA -> overview prompt -> next decision.
-- 标准提案版: mode -> strategy -> Brand Visual DNA -> overview -> four core modules -> narrative -> editable level -> Gate 3.
-- 完整品牌提案版: mode -> full strategy -> Brand Visual DNA -> overview -> modules 01-16 -> 17-page narrative -> editable level -> QA.
+- 快速概念版: mode -> readiness -> strategy snapshot -> selected or recommended route -> Brand Visual DNA -> overview prompt -> next decision.
+- 标准提案版: mode -> readiness -> strategy -> route choice when needed -> Brand Visual DNA -> overview -> four core modules -> narrative -> editable level -> Gate 3.
+- 完整品牌提案版: mode -> readiness -> full strategy -> route choice when needed -> Brand Visual DNA -> overview -> modules 01-16 -> 17-page narrative -> editable level -> QA.
+
+During an active workflow, end with one precise `下一决策` that names the current gate and acceptable user action. Do not use vague closers such as “还需要什么” when a specific approval, selection, upload, or correction is required. Omit the next-decision prompt only when the requested delivery is complete and no approval remains.
 
 Read [references/social-adaptation.md](references/social-adaptation.md) only when the user explicitly asks for 小红书, social publishing, carousel content, or case-study promotion. Treat social packaging as an extension after the proposal, not a core deliverable.
 
@@ -213,14 +259,17 @@ Read [references/social-adaptation.md](references/social-adaptation.md) only whe
 Before final handoff, verify:
 
 1. Exact brand name, language, product facts, and approved logo use.
-2. Palette, typography, photography, grid, and materials match the active DNA version.
-3. Page and module counts match the selected mode; no silent omissions or duplicates.
-4. All copy is readable; generated imagery does not rely on fake claims or nonsense microtext.
-5. Mockups, proportions, crops, lighting, and applications fit the category and remain consistent.
-6. Every module includes a design decision, business reason, use case, and production/generation specification.
-7. Deck titles and three speaking points support the proposal decision instead of merely describing visuals.
-8. Files open successfully and page counts are verified when files are created.
-9. The claimed editable level is accurate and any import, font, licensing, trademark, print, or production risks are disclosed.
+2. Every reused asset matches its source lock and has not drifted in silhouette, proportions, key geometry, crop intent, or approved typography.
+3. Palette, typography, photography, grid, and materials match the active DNA version.
+4. Asset-ledger status, page use, ratios, and filenames match the actual deliverables; rejected work is absent.
+5. Page and module counts match the selected mode; no silent omissions or duplicates.
+6. All copy is readable; generated imagery does not rely on fake claims or nonsense microtext.
+7. Mockups, proportions, crops, lighting, and applications fit the category and remain consistent.
+8. Every module includes a design decision, business reason, use case, and production/generation specification.
+9. Deck titles and three speaking points support the proposal decision instead of merely describing visuals.
+10. Text, shapes, swatches, and images remain separate objects when E2 or E3 is promised.
+11. Files open successfully, page counts and aspect ratios are verified, and a delivery manifest lists the final files.
+12. The claimed editable level is accurate and any import, font, licensing, trademark, print, or production risks are disclosed.
 
 ## Continuation Behavior
 
@@ -229,3 +278,4 @@ Before final handoff, verify:
 - “生成图片” -> use available image-generation tools after defining the DNA and scope.
 - “整理成PPT” -> create a decision-led deck with one title and three speaking points per page.
 - “升级到标准版 / 完整版” -> extend approved work without regenerating it.
+- “继续” after a resumed conversation -> reconstruct the Project State from approved messages and assets, state any uncertainty, then continue from the recorded next decision.

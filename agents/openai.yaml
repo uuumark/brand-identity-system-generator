@@ -1,4 +1,4 @@
 interface:
   display_name: "品牌视觉提案生成器"
-  short_description: "面向设计、咨询与品牌团队，生成消费品牌视觉提案"
-  default_prompt: "Use $brand-identity-system-generator 以标准提案版将我的消费品牌 brief、Logo 或产品图片转化为一套可展示、可讲述、可继续编辑的品牌视觉提案。"
+  short_description: "面向设计与品牌团队，生成可控、可讲述、可继续编辑的品牌视觉提案"
+  default_prompt: "Use $brand-identity-system-generator 以标准提案版评估我的 brief，就需要的视觉路线做对比，锁定确认资产，并生成一套可展示、可讲述、可继续编辑的品牌视觉提案。"
